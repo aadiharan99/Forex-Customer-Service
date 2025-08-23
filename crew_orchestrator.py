@@ -6,26 +6,39 @@ sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
 from typing import List
 from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
+from crewai_tools import SerpApiGoogleSearchTool
+import os
 
+os.environ["SERPAPI_API_KEY"] = st.secrets.get("serpapi_key",'')
 from dotenv import load_dotenv
 load_dotenv()
 
 import google.generativeai as genai
-from google.generativeai import GenerativeModel
 from crewai import LLM
+import json
 
 # Gemini LLM setup (replace with your API key)
 import streamlit as st
-GEMINI_API_KEY = "AIzaSyAH2UIazI1J232N9c85x0sEOvkvJi8QWMg"
-print(GEMINI_API_KEY)
+GEMINI_API_KEY = st.secrets.get('')
+
+
+with open("./service_account.json") as f:
+    service_account_info = json.load(f)
+
+vertex_ai_json = json.dumps(service_account_info
+                            )
+
+os.environ['GOOGLE_GENAI_USE_VERTEXAI'] = "True"
 genai.configure(api_key=GEMINI_API_KEY)
 
 gemini_llm = LLM(
-    model='gemini/gemini-2.5-pro',
+    model='vertex_ai/gemini-2.5-pro',
     api_key=GEMINI_API_KEY,
-    temperature=0.0  # Lower temperature for more consistent results.
+    temperature=0.0 , # Lower temperature for more consistent results.
+    vertex_credentials=vertex_ai_json
 )
 
+serp_api_tool = SerpApiGoogleSearchTool()
 
 @CrewBase
 class ForexCustomerServiceCrew:
@@ -52,7 +65,10 @@ class ForexCustomerServiceCrew:
         return Agent(
             config=self.agents_config['forex_research_analyst'],
             verbose=True,
-            llm=gemini_llm
+            llm=gemini_llm,
+            tools=[
+                serp_api_tool
+            ]
         )
     
     @task
@@ -74,7 +90,8 @@ class ForexCustomerServiceCrew:
         return Agent(
             config=self.agents_config['forex_investment_advisor'],
             verbose=True,
-            llm=gemini_llm
+            llm=gemini_llm,
+            
         )
 
     @task
