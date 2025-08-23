@@ -1,5 +1,6 @@
 import streamlit as st
 from crew_orchestrator import ForexCustomerServiceCrew
+import json
 
 st.set_page_config(page_title="Forex Customer Service", page_icon="💱", layout="wide", initial_sidebar_state="collapsed")
 hide_streamlit_style = """
@@ -16,17 +17,17 @@ st.write("Welcome! Enter your forex-related query and preferences below. Our mul
 
 with st.form("forex_query_form"):
     query = st.text_input("Your Forex Query", placeholder="e.g., What is the current EUR/USD rate?")
-    pair = st.text_input("Currency Pair", placeholder="e.g., EURUSD", value="EURUSD")
+    pair = st.text_input("Currency Pair", placeholder="e.g., EURUSD")
     background = st.text_area("Your Background", placeholder="e.g., Retail trader, beginner, etc.")
     preferences = st.text_area("Preferences", placeholder="e.g., Prefer concise answers, want risk analysis, etc.")
     submit = st.form_submit_button("Get Solution")
 
 if submit and query and pair:
     user_input = {
-        "query": query,
-        "pair": pair,
-        "background": background,
-        "preferences": preferences
+        "query": query.strip(),
+        "pair": pair.strip().upper(),
+        "background": background.strip(),
+        "preferences": preferences.strip()
     }
     with st.spinner("Generating your personalized forex solution..."):
         crew_instance = ForexCustomerServiceCrew()
@@ -36,4 +37,3 @@ if submit and query and pair:
     st.markdown(result, unsafe_allow_html=True)
 else:
     st.info("Please enter your forex query and currency pair to get started.")
-    
