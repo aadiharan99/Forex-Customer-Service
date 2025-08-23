@@ -1,0 +1,34 @@
+forex_query_intake:
+  description: >
+    Understand and clarify the customer's forex-related question. 
+    Extract all relevant details such as currency pairs, transaction type, and specific concerns.
+  expected_output: >
+    A concise summary of the customer's question and relevant details for direct analysis.
+
+forex_market_research:
+  description: >
+    Gather the latest news, market trends, and economic indicators relevant to the currency pair(s) in question.
+    Use reputable sources and web search tools to ensure information is up-to-date.
+  expected_output: >
+    A direct summary of the most recent and relevant market information for the currency pair(s) that answers the user's question.
+
+forex_rate_and_fee_check:
+  description: >
+    Retrieve the current exchange rates for the requested currency pair(s) using real-time data sources.
+    Identify any transaction fees, spreads, or commissions relevant to the user's query.
+  expected_output: >
+    A direct answer with the latest exchange rates and any associated fees for the requested currency pair(s).
+
+personalized_forex_advice:
+  description: >
+    Analyze the user's background, preferences, and the current market context to provide tailored forex advice that directly addresses the question.
+    Include risk management and strategy recommendations only if relevant to the query.
+  expected_output: >
+    A clear, actionable answer to the user's forex question, personalized to their background and needs.
+
+customer_response_and_followup:
+  description: >
+    Present all findings and advice in a clear, direct manner that answers the user's question.
+    Avoid formatting as an email or including follow-up instructions.
+  expected_output: >
+    A well-structured, direct response that fully addresses the user's forex question.
