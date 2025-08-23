@@ -1,2 +1,10 @@
 streamlit
 openai
+crewai
+crewai-tools
+google-generative-ai
+fastapi
+serpapi
+pandas
+scikit-learn
+
