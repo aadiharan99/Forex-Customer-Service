@@ -7,4 +7,5 @@ fastapi
 serpapi
 pandas
 scikit-learn
+pysqlite3-binary
 
