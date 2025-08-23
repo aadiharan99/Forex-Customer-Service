@@ -20,14 +20,11 @@ import json
 
 # Gemini LLM setup (replace with your API key)
 import streamlit as st
-GEMINI_API_KEY = st.secrets.get('')
+GEMINI_API_KEY = st.secrets.get('gemini_api_key','')
 
+service_account_info = st.secrets['gcp']['service_account']
 
-with open("./service_account.json") as f:
-    service_account_info = json.load(f)
-
-vertex_ai_json = json.dumps(service_account_info
-                            )
+vertex_ai_json = json.dumps(dict(service_account_info))
 
 os.environ['GOOGLE_GENAI_USE_VERTEXAI'] = "True"
 genai.configure(api_key=GEMINI_API_KEY)

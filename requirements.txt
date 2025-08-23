@@ -8,4 +8,5 @@ serpapi
 pandas
 scikit-learn
 pysqlite3-binary
+python-dotenv
 
