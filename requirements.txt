@@ -2,7 +2,7 @@ streamlit
 openai
 crewai
 crewai-tools
-google-generative-ai
+google-generativeai
 fastapi
 serpapi
 pandas
