@@ -8,6 +8,7 @@ from crewai import Agent, Crew, Process, Task
 from crewai.project import CrewBase, agent, crew, task
 from crewai_tools import SerpApiGoogleSearchTool
 import os
+import streamlit as st
 
 os.environ["SERPAPI_API_KEY"] = st.secrets.get("serpapi_key",'')
 from dotenv import load_dotenv
