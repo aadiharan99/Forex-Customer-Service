@@ -16,7 +16,7 @@ from crewai import LLM
 
 # Gemini LLM setup (replace with your API key)
 import streamlit as st
-GEMINI_API_KEY = "AIzaSyAH2UIazI1J232N9c85x0sEOvkvJi8QWMg"
+GEMINI_API_KEY = ""
 print(GEMINI_API_KEY)
 genai.configure(api_key=GEMINI_API_KEY)
 
